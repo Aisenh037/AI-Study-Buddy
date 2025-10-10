@@ -1,0 +1,30 @@
+streamlit
+fastapi
+uvicorn[standard]
+requests
+python-dotenv
+
+# Optional lightweight STT
+SpeechRecognition
+pydub
+
+# Optional Supabase client
+supabase
+cryptography
+
+# YouTube download
+yt-dlp
+
+# PostgreSQL client
+psycopg2-binary
+
+# Optional heavy ML (install only if you intend to run Whisper locally)
+# whisper
+# torch
+# transformers
+
+# Optional LLM providers (configure keys separately)
+# openai
+# google-cloud
+python-dotenv
+numpy

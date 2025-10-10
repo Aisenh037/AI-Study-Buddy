@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lecture-voice-notes-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lecture-voice-notes-app
+  template:
+    metadata:
+      labels:
+        app: lecture-voice-notes-app
+    spec:
+      containers:
+      - name: streamlit-app
+        image: lecture-voice-notes-app:latest
+        ports:
+        - containerPort: 8501
+        env:
+        - name: SUPABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: supabase-url
+        - name: SUPABASE_ANON_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: supabase-anon-key
+        - name: GOOGLE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: google-api-key
